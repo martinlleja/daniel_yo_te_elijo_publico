@@ -1,0 +1,19 @@
+# Node & tooling
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+# macOS
+.DS_Store
+# Env
+.env
+.env.*
+# Build outputs
+dist/
+build/
+coverage/
+# Chrome extension artifacts
+*.crx
+*.pem
+*.zip
+web-ext-artifacts/

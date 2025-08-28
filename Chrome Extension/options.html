@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Opciones - Daniel, yo te elijo</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card-bg: #ffffff;
+      --border: #e6e8ef;
+      --text: #1f2937;
+      --muted: #667085;
+      --primary: #1a73e8;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    .container { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(16,24,40,0.08), 0 2px 6px rgba(16,24,40,0.04); padding: 20px; }
+    h1 { font-size: 22px; margin: 0 0 16px; font-weight: 800; }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; }
+    input[type="text"], input[type="url"], input[type="email"] { width: 100%; padding: 10px 12px; border: 1px solid #d0d5dd; border-radius: 10px; }
+    input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,115,232,0.15); }
+    .row { display: flex; gap: 12px; align-items: center; }
+    .row > * { flex: 1; }
+    .hint { color: var(--muted); font-size: 12px; }
+    .actions { margin-top: 16px; display: flex; gap: 8px; }
+    button { padding: 10px 14px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; font-weight: 600; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1669d6; }
+    .ok { color: #2f9e44; font-weight: 600; }
+  </style>
+  <script defer src="options.js"></script>
+  </head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Opciones — Daniel, yo te elijo</h1>
+
+      <label for="agentEmailFallback">Email del agente (obligatorio)</label>
+      <input id="agentEmailFallback" type="email" placeholder="agente@tuempresa.com" />
+      <div class="hint">Se usará como <code>agent_id</code> en la URL.</div>
+
+      <div class="row" style="margin-top: 12px;">
+        <label><input id="telemetryEnabled" type="checkbox" /> Habilitar telemetría (evento de uso)</label>
+      </div>
+      <label for="telemetryEndpoint">Endpoint de telemetría (POST)</label>
+      <input id="telemetryEndpoint" type="url" placeholder="https://api.tuempresa.com/ext-usage" />
+
+      <div class="actions">
+        <button id="saveBtn" class="btn-primary">Guardar</button>
+        <button id="resetBtn">Restablecer</button>
+        <span id="status" class="ok"></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+

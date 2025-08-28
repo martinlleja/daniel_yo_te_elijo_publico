@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return { ok: true, method: 'offscreen-clipboard' };
+        } catch (e1) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (!ok) throw new Error('execCommand failed');
+            return { ok: true, method: 'offscreen-execCommand' };
+          } catch (e2) {
+            return { ok: false, error: e2?.message || String(e2) };
+          }
+        }
+      }
+
+      chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+        if (msg && msg.type === 'OFFSCREEN_COPY') {
+          copy(msg.payload?.text || '').then(sendResponse);
+          return true; // async response
+        }
+        return undefined;
+      });
+    </script>
+  </head>
+  <body></body>
+</html>
+
+

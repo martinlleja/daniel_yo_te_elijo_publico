@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Daniel, yo te elijo",
+  "description": "Genera y copia el link del chat con client_id y agent_id.",
+  "version": "0.1.0",
+  "icons": {
+    "16": "icon16.svg",
+    "32": "icon32.svg",
+    "48": "icon48.svg",
+    "128": "icon128.svg"
+  },
+  "action": {
+    "default_title": "Daniel, yo te elijo"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "identity",
+    "offscreen",
+    "contextMenus",
+    "tabs",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "copy_chat_link": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Copiar link - Daniel, yo te elijo"
+    }
+  }
+}
+
